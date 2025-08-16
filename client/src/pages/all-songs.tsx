@@ -5,19 +5,19 @@ import { Trophy, TrendingUp, Calendar, Music } from "lucide-react";
 import AudioPlayer from "@/components/audio-player";
 import { type SongWithPoints } from "@shared/schema";
 
-export default function Overview() {
+export default function AllSongs() {
   const [selectedYear, setSelectedYear] = useState<number | null>(null);
 
   const { data: years } = useQuery<number[]>({
-    queryKey: ["/api/overview/years"],
+    queryKey: ["/api/years"],
   });
 
   const { data: ranking, isLoading, error } = useQuery<SongWithPoints[]>({
-    queryKey: ["/api/overview/ranking", selectedYear],
+    queryKey: ["/api/songs/ranking", selectedYear],
     queryFn: () => {
       const url = selectedYear 
-        ? `/api/overview/ranking?year=${selectedYear}` 
-        : "/api/overview/ranking";
+        ? `/api/songs/ranking?year=${selectedYear}` 
+        : "/api/songs/ranking";
       return fetch(url).then(res => res.json());
     },
   });
@@ -27,7 +27,7 @@ export default function Overview() {
       <div className="min-h-screen bg-chart-dark flex items-center justify-center">
         <div className="text-center">
           <div className="animate-spin rounded-full h-12 w-12 border-b-2 border-chart-accent mx-auto mb-4"></div>
-          <p className="text-gray-400">Loading overview...</p>
+          <p className="text-gray-400">Loading songs...</p>
         </div>
       </div>
     );
@@ -37,7 +37,7 @@ export default function Overview() {
     return (
       <div className="min-h-screen bg-chart-dark flex items-center justify-center">
         <div className="text-center">
-          <p className="text-red-400 mb-4">Failed to load overview</p>
+          <p className="text-red-400 mb-4">Failed to load songs</p>
           <button 
             onClick={() => window.location.reload()} 
             className="bg-chart-accent hover:bg-green-600 px-4 py-2 rounded-lg transition-colors"
@@ -55,8 +55,8 @@ export default function Overview() {
       <div className="max-w-6xl mx-auto px-6">
         {/* Header */}
         <div className="text-center mb-12">
-          <h1 className="text-4xl font-display font-bold mb-4" data-testid="overview-title">
-            All-Time Chart Overview
+          <h1 className="text-4xl font-display font-bold mb-4" data-testid="all-songs-title">
+            All Songs Ranking
           </h1>
           <p className="text-gray-400 text-lg">
             Songs ranked by total points earned across all chart weeks
@@ -94,12 +94,12 @@ export default function Overview() {
         </div>
 
         {/* Ranking List */}
-        <div className="space-y-4" data-testid="overview-ranking">
+        <div className="space-y-4" data-testid="songs-ranking">
           {ranking.map((song, index) => (
             <div 
               key={song.id} 
               className="bg-chart-card rounded-xl p-6 hover:bg-gray-800 transition-all duration-200 border border-transparent hover:border-chart-accent/20"
-              data-testid={`overview-entry-${index + 1}`}
+              data-testid={`song-entry-${index + 1}`}
             >
               <div className="flex items-center space-x-6">
                 {/* Ranking Position */}
@@ -175,7 +175,7 @@ export default function Overview() {
                 <AudioPlayer 
                   previewUrl={song.previewUrl} 
                   songTitle={song.title}
-                  testId={`overview-play-${index + 1}`}
+                  testId={`song-play-${index + 1}`}
                 />
               </div>
             </div>

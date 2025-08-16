@@ -33,13 +33,22 @@ export default function Header() {
               Current Chart
             </Link>
             <Link 
-              href="/overview" 
+              href="/all-songs" 
               className={`transition-colors ${
-                isActive("/overview") ? "text-chart-accent" : "text-gray-400 hover:text-chart-accent"
+                isActive("/all-songs") ? "text-chart-accent" : "text-gray-400 hover:text-chart-accent"
               }`}
-              data-testid="nav-overview"
+              data-testid="nav-all-songs"
             >
-              Overview
+              All Songs
+            </Link>
+            <Link 
+              href="/all-artists" 
+              className={`transition-colors ${
+                isActive("/all-artists") ? "text-chart-accent" : "text-gray-400 hover:text-chart-accent"
+              }`}
+              data-testid="nav-all-artists"
+            >
+              All Artists
             </Link>
             <Link 
               href="/about" 
@@ -76,14 +85,24 @@ export default function Header() {
                 Current Chart
               </Link>
               <Link 
-                href="/overview" 
+                href="/all-songs" 
                 className={`transition-colors ${
-                  isActive("/overview") ? "text-chart-accent" : "text-gray-400"
+                  isActive("/all-songs") ? "text-chart-accent" : "text-gray-400"
                 }`}
                 onClick={() => setMobileMenuOpen(false)}
-                data-testid="mobile-nav-overview"
+                data-testid="mobile-nav-all-songs"
               >
-                Overview
+                All Songs
+              </Link>
+              <Link 
+                href="/all-artists" 
+                className={`transition-colors ${
+                  isActive("/all-artists") ? "text-chart-accent" : "text-gray-400"
+                }`}
+                onClick={() => setMobileMenuOpen(false)}
+                data-testid="mobile-nav-all-artists"
+              >
+                All Artists
               </Link>
               <Link 
                 href="/about" 

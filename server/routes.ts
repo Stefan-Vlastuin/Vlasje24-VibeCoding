@@ -101,19 +101,30 @@ export async function registerRoutes(app: Express): Promise<Server> {
     }
   });
 
-  // Get all-time ranking with optional year filter
-  app.get("/api/overview/ranking", async (req, res) => {
+  // Get all-time song ranking with optional year filter
+  app.get("/api/songs/ranking", async (req, res) => {
     try {
       const year = req.query.year ? parseInt(req.query.year as string) : undefined;
       const ranking = await storage.getAllTimeRanking(year);
       res.json(ranking);
     } catch (error) {
-      res.status(500).json({ message: "Failed to get ranking" });
+      res.status(500).json({ message: "Failed to get song ranking" });
+    }
+  });
+
+  // Get all-time artist ranking with optional year filter
+  app.get("/api/artists/ranking", async (req, res) => {
+    try {
+      const year = req.query.year ? parseInt(req.query.year as string) : undefined;
+      const ranking = await storage.getAllTimeArtistRanking(year);
+      res.json(ranking);
+    } catch (error) {
+      res.status(500).json({ message: "Failed to get artist ranking" });
     }
   });
 
   // Get available years for filtering
-  app.get("/api/overview/years", async (req, res) => {
+  app.get("/api/years", async (req, res) => {
     try {
       const years = await storage.getAvailableYears();
       res.json(years);

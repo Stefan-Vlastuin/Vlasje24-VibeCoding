@@ -7,6 +7,7 @@ import {
   type ExitedSongWithDetails,
   type ChartWithEntries,
   type SongWithPoints,
+  type ArtistWithPoints,
   type InsertChart,
   type InsertSong,
   type InsertChartEntry,
@@ -39,6 +40,7 @@ export interface IStorage {
   
   // Overview operations
   getAllTimeRanking(year?: number): Promise<SongWithPoints[]>;
+  getAllTimeArtistRanking(year?: number): Promise<ArtistWithPoints[]>;
   getAvailableYears(): Promise<number[]>;
 }
 
@@ -352,6 +354,41 @@ export class MemStorage implements IStorage {
     });
     
     return Array.from(years).sort((a, b) => b - a);
+  }
+
+  async getAllTimeArtistRanking(year?: number): Promise<ArtistWithPoints[]> {
+    // First get all songs with their points
+    const songsWithPoints = await this.getAllTimeRanking(year);
+    
+    // Group by artist
+    const artistMap = new Map<string, SongWithPoints[]>();
+    
+    for (const song of songsWithPoints) {
+      const existing = artistMap.get(song.artist) || [];
+      existing.push(song);
+      artistMap.set(song.artist, existing);
+    }
+    
+    // Calculate artist totals
+    const artistsWithPoints: ArtistWithPoints[] = [];
+    
+    for (const [artistName, songs] of artistMap.entries()) {
+      const totalPoints = songs.reduce((sum, song) => sum + song.totalPoints, 0);
+      const totalAppearances = songs.reduce((sum, song) => sum + song.appearanceCount, 0);
+      const bestPosition = Math.min(...songs.map(song => song.bestPosition));
+      
+      artistsWithPoints.push({
+        name: artistName,
+        totalPoints,
+        songCount: songs.length,
+        appearanceCount: totalAppearances,
+        bestPosition,
+        songs: songs.sort((a, b) => b.totalPoints - a.totalPoints)
+      });
+    }
+    
+    // Sort by total points (descending)
+    return artistsWithPoints.sort((a, b) => b.totalPoints - a.totalPoints);
   }
 }
 

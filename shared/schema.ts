@@ -77,3 +77,12 @@ export interface SongWithPoints extends Song {
   appearanceCount: number;
   bestPosition: number;
 }
+
+export interface ArtistWithPoints {
+  name: string;
+  totalPoints: number;
+  songCount: number;
+  appearanceCount: number;
+  bestPosition: number;
+  songs: SongWithPoints[];
+}
