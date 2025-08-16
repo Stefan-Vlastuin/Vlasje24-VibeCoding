@@ -89,14 +89,6 @@ export default function ChartEntry({ entry }: ChartEntryProps) {
             <span data-testid={`weeks-in-chart-${position}`}>
               {weeksInChart} {weeksInChart === 1 ? 'week' : 'weeks'}
             </span>
-            {isNew && (
-              <span 
-                className="bg-chart-accent text-white px-2 py-1 rounded-full text-xs font-medium"
-                data-testid={`new-badge-${position}`}
-              >
-                NEW
-              </span>
-            )}
           </div>
         </div>
 
