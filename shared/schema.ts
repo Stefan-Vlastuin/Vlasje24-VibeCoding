@@ -71,3 +71,9 @@ export interface ChartWithEntries extends Chart {
   entries: ChartEntryWithSong[];
   exitedSongs: ExitedSongWithDetails[];
 }
+
+export interface SongWithPoints extends Song {
+  totalPoints: number;
+  appearanceCount: number;
+  bestPosition: number;
+}

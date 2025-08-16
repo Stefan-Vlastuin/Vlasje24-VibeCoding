@@ -101,6 +101,27 @@ export async function registerRoutes(app: Express): Promise<Server> {
     }
   });
 
+  // Get all-time ranking with optional year filter
+  app.get("/api/overview/ranking", async (req, res) => {
+    try {
+      const year = req.query.year ? parseInt(req.query.year as string) : undefined;
+      const ranking = await storage.getAllTimeRanking(year);
+      res.json(ranking);
+    } catch (error) {
+      res.status(500).json({ message: "Failed to get ranking" });
+    }
+  });
+
+  // Get available years for filtering
+  app.get("/api/overview/years", async (req, res) => {
+    try {
+      const years = await storage.getAvailableYears();
+      res.json(years);
+    } catch (error) {
+      res.status(500).json({ message: "Failed to get years" });
+    }
+  });
+
   const httpServer = createServer(app);
   return httpServer;
 }

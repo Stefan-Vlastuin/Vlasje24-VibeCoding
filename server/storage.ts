@@ -6,6 +6,7 @@ import {
   type ChartEntryWithSong,
   type ExitedSongWithDetails,
   type ChartWithEntries,
+  type SongWithPoints,
   type InsertChart,
   type InsertSong,
   type InsertChartEntry,
@@ -35,6 +36,10 @@ export interface IStorage {
   // Exited songs operations
   createExitedSong(exitedSong: InsertExitedSong): Promise<ExitedSong>;
   getExitedSongs(chartId: string): Promise<ExitedSongWithDetails[]>;
+  
+  // Overview operations
+  getAllTimeRanking(year?: number): Promise<SongWithPoints[]>;
+  getAvailableYears(): Promise<number[]>;
 }
 
 export class MemStorage implements IStorage {
@@ -292,6 +297,61 @@ export class MemStorage implements IStorage {
     );
 
     return exitedSongsWithDetails;
+  }
+
+  async getAllTimeRanking(year?: number): Promise<SongWithPoints[]> {
+    const charts = Array.from(this.charts.values());
+    const filteredCharts = year 
+      ? charts.filter(chart => new Date(chart.releaseDate).getFullYear() === year)
+      : charts;
+    
+    const songPoints = new Map<string, { points: number; appearances: number; bestPosition: number }>();
+    
+    // Calculate points for each song
+    for (const chart of filteredCharts) {
+      const entries = Array.from(this.chartEntries.values())
+        .filter(entry => entry.chartId === chart.id);
+      
+      for (const entry of entries) {
+        const points = 25 - entry.position; // 24 points for position 1, 23 for position 2, etc.
+        const current = songPoints.get(entry.songId) || { points: 0, appearances: 0, bestPosition: 999 };
+        
+        songPoints.set(entry.songId, {
+          points: current.points + points,
+          appearances: current.appearances + 1,
+          bestPosition: Math.min(current.bestPosition, entry.position)
+        });
+      }
+    }
+    
+    // Convert to array with song details
+    const rankedSongs: SongWithPoints[] = [];
+    
+    for (const [songId, stats] of songPoints.entries()) {
+      const song = await this.getSong(songId);
+      if (song) {
+        rankedSongs.push({
+          ...song,
+          totalPoints: stats.points,
+          appearanceCount: stats.appearances,
+          bestPosition: stats.bestPosition
+        });
+      }
+    }
+    
+    // Sort by total points (descending)
+    return rankedSongs.sort((a, b) => b.totalPoints - a.totalPoints);
+  }
+
+  async getAvailableYears(): Promise<number[]> {
+    const charts = Array.from(this.charts.values());
+    const years = new Set<number>();
+    
+    charts.forEach(chart => {
+      years.add(new Date(chart.releaseDate).getFullYear());
+    });
+    
+    return Array.from(years).sort((a, b) => b - a);
   }
 }
 

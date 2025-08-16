@@ -33,6 +33,15 @@ export default function Header() {
               Current Chart
             </Link>
             <Link 
+              href="/overview" 
+              className={`transition-colors ${
+                isActive("/overview") ? "text-chart-accent" : "text-gray-400 hover:text-chart-accent"
+              }`}
+              data-testid="nav-overview"
+            >
+              Overview
+            </Link>
+            <Link 
               href="/about" 
               className={`transition-colors ${
                 isActive("/about") ? "text-chart-accent" : "text-gray-400 hover:text-chart-accent"
@@ -65,6 +74,16 @@ export default function Header() {
                 data-testid="mobile-nav-current"
               >
                 Current Chart
+              </Link>
+              <Link 
+                href="/overview" 
+                className={`transition-colors ${
+                  isActive("/overview") ? "text-chart-accent" : "text-gray-400"
+                }`}
+                onClick={() => setMobileMenuOpen(false)}
+                data-testid="mobile-nav-overview"
+              >
+                Overview
               </Link>
               <Link 
                 href="/about" 
