@@ -108,7 +108,7 @@ export class MemStorage implements IStorage {
     // Create current chart
     const currentChart = await this.createChart({
       releaseDate: new Date("2024-12-16"),
-      title: "Vlasje24 Chart",
+      title: "Vlasje24",
       subtitle: "Top 24 Most Popular Songs"
     });
 

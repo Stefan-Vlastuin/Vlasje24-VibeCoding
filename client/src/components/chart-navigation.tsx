@@ -43,7 +43,6 @@ export default function ChartNavigation({ currentChart }: ChartNavigationProps) 
       )}
 
       <div className="text-center px-4">
-        <p className="text-gray-300 text-sm mb-1">Chart Released</p>
         <p className="text-white font-medium">{format(new Date(currentChart.releaseDate), "MMMM d, yyyy")}</p>
       </div>
 
