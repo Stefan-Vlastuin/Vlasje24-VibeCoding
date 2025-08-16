@@ -5,7 +5,7 @@ import { Toaster } from "@/components/ui/toaster";
 import { TooltipProvider } from "@/components/ui/tooltip";
 import NotFound from "@/pages/not-found";
 import Home from "@/pages/home";
-import Archive from "@/pages/archive";
+import About from "@/pages/about";
 import SongDetails from "@/pages/song-details";
 import ArtistDetails from "@/pages/artist-details";
 import Header from "@/components/header";
@@ -16,7 +16,7 @@ function Router() {
       <Header />
       <Switch>
         <Route path="/" component={Home} />
-        <Route path="/archive" component={Archive} />
+        <Route path="/about" component={About} />
         <Route path="/chart/:id" component={Home} />
         <Route path="/song/:id" component={SongDetails} />
         <Route path="/artist/:name" component={ArtistDetails} />

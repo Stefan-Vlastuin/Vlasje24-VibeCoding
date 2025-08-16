@@ -20,7 +20,6 @@ export default function Header() {
             <Link href="/" data-testid="logo-link">
               <h1 className="text-3xl font-display font-bold text-chart-accent">Vlasje24</h1>
             </Link>
-            <span className="text-gray-400 text-sm">Weekly Music Chart</span>
           </div>
           
           <nav className="hidden md:flex space-x-6">
@@ -34,13 +33,13 @@ export default function Header() {
               Current Chart
             </Link>
             <Link 
-              href="/archive" 
+              href="/about" 
               className={`transition-colors ${
-                isActive("/archive") ? "text-chart-accent" : "text-gray-400 hover:text-chart-accent"
+                isActive("/about") ? "text-chart-accent" : "text-gray-400 hover:text-chart-accent"
               }`}
-              data-testid="nav-archive"
+              data-testid="nav-about"
             >
-              Archive
+              About
             </Link>
           </nav>
           
@@ -68,14 +67,14 @@ export default function Header() {
                 Current Chart
               </Link>
               <Link 
-                href="/archive" 
+                href="/about" 
                 className={`transition-colors ${
-                  isActive("/archive") ? "text-chart-accent" : "text-gray-400"
+                  isActive("/about") ? "text-chart-accent" : "text-gray-400"
                 }`}
                 onClick={() => setMobileMenuOpen(false)}
-                data-testid="mobile-nav-archive"
+                data-testid="mobile-nav-about"
               >
-                Archive
+                About
               </Link>
             </div>
           </nav>
